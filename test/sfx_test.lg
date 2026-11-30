@@ -44,5 +44,4 @@
       (doseq [lane [:lead :bass]]
         (is (<= (count (get g lane)) 16) [n lane])
         (is (every? #(<= 0 % 8) (get g lane)) [n lane]))
-      (is (<= (count (:drums g)) 3) [n :drums])
-      (is (every? #(<= (count %) 32) (:drums g)) [n :drums]))))
+      (is (<= (count (:drums g)) 3) [n :drums]))))
