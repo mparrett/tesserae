@@ -3,7 +3,7 @@ module tesserae/audiohost
 go 1.27
 
 require (
-	github.com/mparrett/undertone v0.3.1-0.20261127024745-55c6d1b2e2a3
+	github.com/mparrett/undertone v0.3.1-0.20261130074530-1ad4a1f8a3a7
 	github.com/nooga/let-go v1.13.1-0.20261110142433-c6665893a7b8
 )
 
