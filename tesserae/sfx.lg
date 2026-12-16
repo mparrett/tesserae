@@ -62,11 +62,20 @@
   {:indigo :aurora :teal :meadow :umber :village :felt :overworld
    :violet :aurora :crimson :dungeon :grout :dungeon :orrery :overworld})
 
+(defn steady
+  "A derived mood's settings with undertone 0.4's phrase arc and motif memory
+   off, so the music plays as it did before 0.4. The arc runs once per engine
+   and a new level doesn't restart it, so with it on each level would open
+   wherever the arc had got to, differently from run to run. Revisit if
+   undertone gains a way to start a fresh arc per level."
+  [m]
+  (assoc m :phrasing false :memory false))
+
 (defn- push-score! []
   (when-let [[mood seed level tension :as sc] @score-state]
     (case backend
       :native ((native 'undertone/set-parameters)
-               ((native 'undertone.ambience/derive-mood) mood seed level tension))
+               (steady ((native 'undertone.ambience/derive-mood) mood seed level tension)))
       nil)))
 
 (defn- push-music-gain! []
