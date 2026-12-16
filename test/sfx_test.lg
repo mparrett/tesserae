@@ -32,6 +32,12 @@
   (reset! sfx/on? false)
   (sfx/set-mode! :all))
 
+(deftest the-score-keeps-phrasing-and-memory-off
+  (let [m (sfx/steady {:bpm 80 :seed 3})]
+    (is (false? (:phrasing m)))
+    (is (false? (:memory m)))
+    (is (= 80 (:bpm m)) "the mood's own settings pass through")))
+
 (deftest the-themes-are-ones-play-theme-takes
   ;; undertone checks a theme when play-theme is called, which these tests
   ;; can't reach on a stock lg; this holds the data to the same rules
