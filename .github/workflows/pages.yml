@@ -25,8 +25,9 @@ concurrency:
 env:
   # let-go and undertone are pinned by audio-host/go.mod and fetched through the
   # Go module proxy; build-web-onevm.sh builds the lg that compiles the bundle.
-  # The bundle is built with TinyGo (pinned here; 0.43 is what it was measured with).
-  TINYGO_VERSION: 0.43.0
+  # The bundle is built with TinyGo (pinned here). 0.43 was the one measured; 0.45
+  # played as smoothly in a side-by-side listen on 2026-12-16.
+  TINYGO_VERSION: 0.45.0
 
 jobs:
   build:
