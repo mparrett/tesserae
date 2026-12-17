@@ -228,7 +228,7 @@
 
 (defn- play-theme! [kind t]
   (when-let [f (and (= backend :native) (native 'undertone/play-theme))]
-    (f (cond-> t (and t @felt-bass?) (assoc :bass :tess-felt)))
+    (f (cond-> t (and t @felt-bass?) (assoc :bass :lead/tess-felt)))
     (reset! theme-on kind)))
 
 (defn- title-theme! []
