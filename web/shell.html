@@ -9,7 +9,7 @@
        font that fits the game's 76x24 layout (k=1, as in a terminal), and the
        WebGL renderer (the DOM renderer can't keep up with a
        full-screen truecolor raster). The terminal font is bundled (below). -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@6.1.0-beta.340/css/xterm.min.css">
   <style>
     *{margin:0;padding:0;box-sizing:border-box}
     html,body{height:100%;height:100dvh;background:#000;color:#e8e6df;overflow:hidden;color-scheme:dark}
@@ -84,9 +84,13 @@
     <button data-key="m" aria-label="sound" hidden>&#9834;</button>
     <button data-key=" " class="space">SPACE</button>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@xterm/addon-webgl@0.18.0/lib/addon-webgl.min.js"></script>
+  <!-- 6.1 betas, not stable 5.5/6.0: a truecolor raster in motion churns the
+       WebGL glyph atlas, and the atlas corruption fixes (xterm.js #5929,
+       #5986/#5987) ship only in 6.1. Move to stable 6.1 when it is released;
+       the CSS link above follows the same version. -->
+  <script src="https://cdn.jsdelivr.net/npm/@xterm/xterm@6.1.0-beta.340/lib/xterm.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.12.0-beta.336/lib/addon-fit.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@xterm/addon-webgl@0.20.0-beta.333/lib/addon-webgl.min.js"></script>
   <script>
 __LG_HOST_JS_BODY_PLACEHOLDER__
   </script>
