@@ -12,7 +12,7 @@ host="$here/audio-host/lg"
 # to a hash of the build inputs, not mtimes: macOS's bash compares mtimes to
 # the second, so a pin change in the build's second went unseen.
 stamp="$host.inputs"
-inputs="$(cd "$here/audio-host" && shasum go.mod go.sum main.go)"
+inputs="$("$here/tools/audio-host-inputs.sh")"
 if [[ ! -x "$host" || -n "${REBUILD:-}" || "$(cat "$stamp" 2>/dev/null)" != "$inputs" ]]; then
   echo "building audio-host/lg ..." >&2
   (cd "$here/audio-host" && go build -o lg .)
