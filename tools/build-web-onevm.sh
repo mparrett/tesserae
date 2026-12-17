@@ -48,6 +48,8 @@ fi
 
 echo "building audio-host lg ..."
 (cd "$host" && "$here/tools/heavy.sh" go build -o lg .)
+# play-audio.sh reuses this binary when the stamp matches its pin.
+"$here/tools/audio-host-inputs.sh" > "$host/lg.inputs"
 
 tiny=1; [[ -n "${GO:-}" ]] && tiny=
 cd "$here"
