@@ -299,21 +299,21 @@
 (defn tile-broken!
   "Each break in a combo climbs the scale, so a long rally plays a phrase."
   [combo wx]
-  (shot! {:shot :tink :degree (min 14 combo) :octave 0 :gain 0.5 :pan (pan wx)} 25))
+  (shot! {:shot :shot/tink :degree (min 14 combo) :octave 0 :gain 0.5 :pan (pan wx)} 25))
 
-(defn tile-cracked! [wx] (shot! {:shot :hit :gain 0.3 :pan (pan wx)} 40))
+(defn tile-cracked! [wx] (shot! {:shot :shot/hit :gain 0.3 :pan (pan wx)} 40))
 
-(defn wall-struck! [wx] (shot! {:shot :thunk :gain 0.18 :pan (pan wx)} 70))
+(defn wall-struck! [wx] (shot! {:shot :shot/thunk :gain 0.18 :pan (pan wx)} 70))
 
-(defn trowel-bounced! [px] (shot! {:shot :blip :degree 0 :octave -1 :gain 0.45 :pan (pan px)} 30))
+(defn trowel-bounced! [px] (shot! {:shot :shot/blip :degree 0 :octave -1 :gain 0.45 :pan (pan px)} 30))
 
-(defn launched! [] (shot! {:shot :zap :degree 4 :octave 0 :gain 0.4} 60))
+(defn launched! [] (shot! {:shot :shot/zap :degree 4 :octave 0 :gain 0.4} 60))
 
-(defn spark-lost! [] (shot! {:shot :fall :degree 0 :octave 0 :gain 0.55} 200))
+(defn spark-lost! [] (shot! {:shot :shot/fall :degree 0 :octave 0 :gain 0.55} 200))
 
 (defn game-over! []
-  (shot! {:shot :fall :degree 0 :octave -1 :gain 0.6} 0)
-  (shot! {:shot :thud :gain 0.6 :delay-ms 450} 0)
+  (shot! {:shot :shot/fall :degree 0 :octave -1 :gain 0.6} 0)
+  (shot! {:shot :shot/thud :gain 0.6 :delay-ms 450} 0)
   (when @on? (play-theme! :outro outro-theme)))
 
 (defn level-won!
@@ -321,5 +321,5 @@
    by the frame loop."
   []
   (when (and @on? (not @quiet?) (sfx-on?))
-    (trigger* (vec (map-indexed (fn [i d] {:shot :tink :degree d :octave 0 :gain 0.55 :delay-ms (* 110 i)})
+    (trigger* (vec (map-indexed (fn [i d] {:shot :shot/tink :degree d :octave 0 :gain 0.55 :delay-ms (* 110 i)})
                                 [0 2 4 7])))))
